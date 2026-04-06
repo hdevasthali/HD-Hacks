@@ -1,0 +1,60 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["node", "oxc", "typescript", "unicorn"],
+  "categories": {
+    "correctness": "error",
+  },
+  "rules": {
+    // Use Effect Config instead
+    "node/no-process-env": "error",
+
+    // not needed because by default typescript/ban-types already catches this
+    // "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/prefer-literal-enum-member": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    "typescript/no-unnecessary-condition": "error",
+
+    "no-param-reassign": "error",
+    "no-var": "error",
+    "no-unneeded-ternary": ["error", { "defaultAssignment": false }],
+    "promise/no-multiple-resolved": "error",
+
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-expect-error": { "descriptionFormat": "^: test assertion" },
+        "ts-nocheck": false,
+      },
+    ],
+
+    "eslint/no-duplicate-imports": "error",
+    "eslint/prefer-const": "error",
+    "eslint/prefer-template": "error",
+    "typescript/adjacent-overload-signatures": "error",
+
+    "no-console": ["error", { "allow": ["error"] }],
+    "default-case": "error",
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+      },
+    ],
+    "typescript/ban-types": "error",
+    "typescript/no-inferrable-types": "error",
+    "typescript/no-empty-interface": ["error", { "allowSingleExtends": true }],
+
+    // The following are some of the desired rules that require type
+    // information. See https://oxc.rs/docs/guide/usage/linter/type-aware
+    // "typescript/no-unnecessary-template-expression": "error",
+    // "typescript/no-unnecessary-type-arguments": "error",
+    // "typescript/no-unnecessary-type-assertion": "error",
+    // "typescript/no-unsafe-type-assertion"
+  },
+}

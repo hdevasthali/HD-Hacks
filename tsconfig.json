@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.base.json",
+  // top level nothing should be included
+  "files": [],
+  "compilerOptions": {
+    "composite": false
+  }
+}

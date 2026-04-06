@@ -1,0 +1,59 @@
+name: 'Setup Bun'
+description: 'Setup Bun with dependency and Turborepo caching'
+
+inputs:
+  bun-version:
+    description: 'Bun version to install'
+    required: false
+    default: '1.3.10'
+  frozen-lockfile:
+    description: 'Use --frozen-lockfile for install'
+    required: false
+    default: 'true'
+  cache-turbo:
+    description: 'Enable Turborepo caching'
+    required: false
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: ${{ inputs.bun-version }}
+
+    - name: Cache Bun global cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.bun/install/cache
+        key: ${{ runner.os }}-bun-cache-${{ inputs.bun-version }}-${{ hashFiles('bun.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-bun-cache-${{ inputs.bun-version }}-
+
+    - name: Cache Turborepo
+      if: inputs.cache-turbo == 'true'
+      uses: actions/cache@v4
+      with:
+        # Cache only Turbo's artifact cache (smaller, higher hit rate)
+        path: .turbo/cache
+        # Use a per-commit key (so we can save a new cache each commit),
+        # but restore using a stable prefix scoped to the PR/branch + deps.
+        key: ${{ runner.os }}-turbo-${{ hashFiles('bun.lock', 'turbo.json', 'tsconfig.base.json', 'tsconfig.json') }}-${{ github.ref_name }}
+        restore-keys: |
+          # Prefer earlier versions from the same branch
+          ${{ runner.os }}-turbo-${{ hashFiles('bun.lock', 'turbo.json', 'tsconfig.base.json', 'tsconfig.json') }}-${{ github.ref_name }}-
+          # Fall back to the base branch's when available
+          ${{ runner.os }}-turbo-${{ hashFiles('bun.lock', 'turbo.json', 'tsconfig.base.json', 'tsconfig.json') }}-${{ github.base_ref || 'main' }}-
+          # Last resort: any compatible cache
+          ${{ runner.os }}-turbo-${{ hashFiles('bun.lock', 'turbo.json', 'tsconfig.base.json', 'tsconfig.json') }}-
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        if [ "${{ inputs.frozen-lockfile }}" = "true" ]; then
+          bun install --frozen-lockfile
+        else
+          bun install
+        fi

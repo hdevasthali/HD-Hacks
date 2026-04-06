@@ -1,0 +1,35 @@
+{
+  "name": "@opengov/template-monorepo-domain",
+  "private": true,
+  "types": "./lib/src/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "@opengov/bed-source": "./src/index.ts",
+        "types": "./lib/src/index.d.ts",
+        "default": "./lib/src/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "clean:build": "rm -rf lib",
+    "clean": "bun run clean:build && rm -rf node_modules tsconfig.tsbuildinfo .turbo",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@effect/experimental": "catalog:",
+    "@effect/platform": "catalog:",
+    "@effect/sql": "catalog:",
+    "@opengov/bedrock": "workspace:^",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/language-service": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

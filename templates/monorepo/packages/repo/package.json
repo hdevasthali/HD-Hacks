@@ -1,0 +1,52 @@
+{
+  "name": "@opengov/template-monorepo-repo",
+  "private": true,
+  "types": "./lib/src/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "@opengov/bed-source": "./src/index.ts",
+        "types": "./lib/src/index.d.ts",
+        "default": "./lib/src/index.js"
+      }
+    },
+    "./testing/integration": {
+      "import": {
+        "@opengov/bed-source": "./testing/integration-test-bun.ts",
+        "types": "./testing/integration-test-bun.d.ts",
+        "default": "./testing/integration-test-bun.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "clean:build": "rm -rf lib",
+    "clean": "bun run clean:build && rm -rf node_modules tsconfig.tsbuildinfo .turbo",
+    "test": "bun test --conditions=@opengov/bed-source",
+    "db:generate": "bun --bun drizzle-kit generate --config=./drizzle/drizzle.config.ts",
+    "db:migrate:drizzle-kit": "bun --bun drizzle-kit push --config=./drizzle/drizzle.config.ts",
+    "db:migrate": "bun run --conditions @opengov/bed-source scripts/migrate.ts",
+    "db:setup": "bun run --conditions=@opengov/bed-source scripts/setup-db.ts"
+  },
+  "dependencies": {
+    "@effect/experimental": "catalog:",
+    "@effect/platform": "catalog:",
+    "@effect/platform-bun": "catalog:",
+    "@effect/sql": "catalog:",
+    "@effect/sql-drizzle": "catalog:",
+    "@effect/sql-pg": "catalog:",
+    "@opengov/bedrock": "workspace:^",
+    "@opengov/template-monorepo-domain": "workspace:^",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/language-service": "catalog:",
+    "@types/bun": "catalog:",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "catalog:"
+  }
+}

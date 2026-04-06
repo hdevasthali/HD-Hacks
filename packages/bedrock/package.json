@@ -1,0 +1,85 @@
+{
+  "name": "@opengov/bedrock",
+  "version": "2.1.0",
+  "description": "Baseline libraries for OpenGov projects.",
+  "author": "Kilian Cirera Sant",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opengov/bedrock.git"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "type": "module",
+  "types": "./lib/src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "@opengov/bed-source": "./src/index.ts",
+        "types": "./lib/src/index.d.ts",
+        "default": "./lib/src/index.js"
+      }
+    },
+    "./server": {
+      "import": {
+        "@opengov/bed-source": "./src/server.ts",
+        "types": "./lib/src/server.d.ts",
+        "default": "./lib/src/server.js"
+      }
+    },
+    "./testing": {
+      "import": {
+        "@opengov/bed-source": "./src/testing/index.ts",
+        "types": "./lib/src/testing/index.d.ts",
+        "default": "./lib/src/testing/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "clean:build": "rm -rf lib",
+    "clean": "bun run clean:build && rm -rf node_modules tsconfig.tsbuildinfo .turbo",
+    "test": "bun test",
+    "ci:publish": "bun publish --tolerate-republish"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^3.2.0"
+  },
+  "peerDependencies": {
+    "@effect/experimental": "catalog:",
+    "@effect/opentelemetry": "catalog:",
+    "@opentelemetry/auto-instrumentations-node": "catalog:",
+    "@opentelemetry/exporter-metrics-otlp-http": "catalog:",
+    "@opentelemetry/exporter-trace-otlp-http": "catalog:",
+    "@opentelemetry/sdk-logs": "catalog:",
+    "@opentelemetry/sdk-metrics": "catalog:",
+    "@opentelemetry/sdk-node": "catalog:",
+    "@opentelemetry/sdk-trace-base": "catalog:",
+    "@opentelemetry/sdk-trace-node": "catalog:",
+    "@opentelemetry/sdk-trace-web": "catalog:",
+    "@effect/platform": "catalog:",
+    "@effect/sql": "catalog:",
+    "@effect/sql-drizzle": "catalog:",
+    "@effect/sql-pg": "catalog:",
+    "@testcontainers/postgresql": "catalog:",
+    "@types/jsonwebtoken": "^9.0.10",
+    "testcontainers": "catalog:",
+    "drizzle-orm": "catalog:",
+    "effect": "catalog:",
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^3.2.0",
+    "pg": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/language-service": "catalog:",
+    "@testcontainers/postgresql": "catalog:",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/pg": "catalog:",
+    "pg": "catalog:",
+    "testcontainers": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@opengov/bedrock-starter",
+  "version": "1.3.1",
+  "description": "Commands to initialize new OpenGov projects.",
+  "author": "Kilian Cirera Sant",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opengov/bedrock.git"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "type": "module",
+  "types": "./lib/src/index.d.ts",
+  "bin": {
+    "create": "./lib/src/create.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "clean:build": "rm -rf lib",
+    "clean": "bun run clean:build && rm -rf node_modules tsconfig.tsbuildinfo .turbo",
+    "test": "bun test",
+    "ci:publish": "bun publish --tolerate-republish"
+  },
+  "dependencies": {
+    "@effect/cli": "catalog:",
+    "@effect/cluster": "catalog:",
+    "@effect/platform": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@opengov/bedrock": "workspace:*",
+    "effect": "catalog:",
+    "replace-in-file": "^8.4.0"
+  },
+  "devDependencies": {
+    "@effect/language-service": "catalog:",
+    "typescript": "catalog:"
+  }
+}

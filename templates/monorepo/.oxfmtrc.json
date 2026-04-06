@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "experimentalSortImports": {
+    "internalPattern": ["@opengov/"],
+    "groups": [["builtin", "external"], ["internal"], ["parent", "sibling", "index"]],
+    "newlinesBetween": true
+  },
+  "experimentalSortPackageJson": false,
+  "ignorePatterns": ["packages/repo/drizzle/**"]
+}

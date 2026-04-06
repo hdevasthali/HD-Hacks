@@ -1,0 +1,2 @@
+[test]
+preload = ["./packages/bedrock/testing/integration-cleanup.ts"]

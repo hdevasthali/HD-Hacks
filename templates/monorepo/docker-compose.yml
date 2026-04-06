@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: template-monorepo-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/repo/scripts/setup-db.sh:/docker-entrypoint-initdb.d/setup-db.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      timeout: 3s
+      retries: 5
+
+  grafana:
+    image: docker.io/grafana/otel-lgtm:latest
+    container_name: template-monorepo-grafana
+    ports:
+      - '3000:3000' # Grafana UI
+      - '4317:4317' # OTLP gRPC receiver
+      - '4318:4318' # OTLP HTTP receiver
+    volumes:
+      - grafana_data:/var/lib/grafana
+    healthcheck:
+      # otel-lgtm creates /tmp/ready when all services are up and running
+      test: ['CMD-SHELL', 'test -f /tmp/ready']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
+  grafana_data:

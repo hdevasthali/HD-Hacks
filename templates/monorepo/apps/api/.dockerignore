@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+lib
+
+# Build artifacts
+*.tsbuildinfo
+.turbo
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.cursor
+
+# Documentation
+*.md
+README.md
+
+# Tests
+*.test.ts
+*.test.js
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

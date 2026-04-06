@@ -1,0 +1,40 @@
+{
+  "include": ["${configDir}/src", "${configDir}/scripts", "${configDir}/testing"],
+  "exclude": ["${configDir}/lib"],
+
+  "compilerOptions": {
+    // Output configuration
+    "rootDir": "${configDir}",
+    "outDir": "${configDir}/lib",
+
+    // Environment setup & latest features
+    "lib": ["ESNext"],
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleDetection": "force",
+
+    // Bundler mode
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+
+    // monorepo
+    "declaration": true,
+    "declarationMap": true,
+    "customConditions": ["@opengov/bed-source"],
+
+    // Best practices
+    "strict": true,
+    "skipLibCheck": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    // Preferred for Schema
+    "exactOptionalPropertyTypes": true,
+
+    "plugins": [
+      {
+        "name": "@effect/language-service"
+      }
+    ]
+  }
+}

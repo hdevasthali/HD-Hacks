@@ -1,0 +1,42 @@
+{
+  "name": "@opengov/template-monorepo-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:module": "vite build --config vite.config.module.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "clean:build": "rm -rf lib",
+    "clean": "bun run clean:build && rm -rf node_modules tsconfig.tsbuildinfo .turbo",
+    "test": "bun --conditions=@opengov/bed-source test"
+  },
+  "dependencies": {
+    "@auth0/auth0-react": "catalog:",
+    "@effect/platform": "catalog:",
+    "@emotion/react": "catalog:",
+    "@emotion/styled": "catalog:",
+    "@mui/material": "catalog:",
+    "@opengov/capital-mui-theme": "catalog:",
+    "@opengov/components-nav-bar": "catalog:",
+    "@opengov/components-page-header": "catalog:",
+    "@opengov/components-result": "catalog:",
+    "@opengov/react-capital-assets": "catalog:",
+    "@opengov/bedrock": "workspace:^",
+    "@opengov/template-monorepo-api-protocol": "workspace:^",
+    "@opengov/template-monorepo-domain": "workspace:^",
+    "@tanstack/react-query": "catalog:",
+    "effect": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
