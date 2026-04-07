@@ -41,7 +41,8 @@
     "@opengov/bedrock": "workspace:^",
     "@opengov/template-monorepo-domain": "workspace:^",
     "drizzle-orm": "catalog:",
-    "effect": "catalog:"
+    "effect": "catalog:",
+    "pg": "catalog:"
   },
   "devDependencies": {
     "@effect/language-service": "catalog:",

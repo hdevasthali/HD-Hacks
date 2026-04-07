@@ -21,6 +21,7 @@
     "db:generate": "cd packages/repo && bun --env-file=../../.env run db:generate",
     "db:migrate": "cd packages/repo && bun --bun --env-file=../../.env run db:migrate",
     "db:migrate:drizzle-kit": "cd packages/repo && bun --bun --env-file=../../.env run db:migrate:drizzle-kit",
+    "db:seed": "bun --env-file=.env run packages/repo/scripts/seed.ts",
     "docker:dev": "docker compose up",
     "generate:openapi": "cd packages/api-protocol && bun --conditions=@opengov/bed-source run generate:openapi",
     "format:check": "oxfmt --check .",
