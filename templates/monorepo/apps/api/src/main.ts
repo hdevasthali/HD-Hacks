@@ -7,7 +7,7 @@ import { CorsMiddleware, HttpMetricsMiddleware, ObservabilityLive } from '@openg
 import { SqlLive } from '@opengov/template-monorepo-repo';
 
 import { ApiConfig } from './config.js';
-import { ExampleApiV1Live } from './index.js';
+import { BudgetBuilderApiV1Live } from './index.js';
 
 const RuntimeLayer = SqlLive.pipe(
   Layer.provideMerge(ObservabilityLive),
@@ -21,7 +21,7 @@ const HttpServerLayer = Effect.map(ApiConfig, (config) =>
 ).pipe(Layer.unwrapEffect);
 
 const ServerLive = HttpLayerRouter.serve(
-  ExampleApiV1Live.pipe(
+  BudgetBuilderApiV1Live.pipe(
     Layer.provide(CorsMiddleware.Default),
     Layer.provideMerge(HttpMetricsMiddleware.Default.layer),
   ),

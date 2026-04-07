@@ -28,8 +28,8 @@ export const ConfigApi = HttpApiGroup.make('config')
       .addError(InfrastructureError),
   );
 
-// Separate HttpApi from ExampleApiV1 — config endpoints are public
+// Separate HttpApi from BudgetBuilderApiV1 — config endpoints are public
 // (no EntityMiddleware or AuthMiddleware).
 export const ConfigApiV1 = HttpApi.make('ConfigApiV1')
   .add(ConfigApi)
-  .prefix('/api/template-monorepo/v1');
+  .prefix('/api/budget-builder/v1');

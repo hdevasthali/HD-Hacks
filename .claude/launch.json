@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "API Server",
+      "runtimeExecutable": "/Users/harshaddevasthali_1/.bun/bin/bun",
+      "runtimeArgs": ["--watch", "--conditions=@opengov/bed-source", "--env-file=templates/monorepo/.env", "templates/monorepo/apps/api/src/main.ts"],
+      "port": 3003
+    },
+    {
+      "name": "Web Frontend",
+      "runtimeExecutable": "/Users/harshaddevasthali_1/.bun/bin/bun",
+      "runtimeArgs": ["run", "--cwd", "templates/monorepo/apps/web", "dev"],
+      "port": 5173
+    }
+  ]
+}

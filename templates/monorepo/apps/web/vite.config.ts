@@ -4,7 +4,7 @@ import { defineConfig, type CommonServerOptions } from 'vite';
 
 // Base path for this app in the PSP shell.
 // The starter CLI replaces 'template-monorepo' with your project name.
-const APP_BASE_PATH = '/template-monorepo';
+const APP_BASE_PATH = '/budget-builder';
 
 // Backend API server port (matches API_PORT in .env)
 const API_PORT = 3003;

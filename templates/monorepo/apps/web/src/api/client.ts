@@ -1,12 +1,12 @@
 import { FetchHttpClient, HttpApiClient, HttpClient, HttpClientRequest } from '@effect/platform';
 import { Effect, Layer } from 'effect';
 
-import { ExampleApiV1 } from '@opengov/template-monorepo-api-protocol';
+import { BudgetBuilderApiV1 } from '@opengov/template-monorepo-api-protocol';
 
 import { AppRuntime } from './app-runtime';
 
 export class ApiClient extends Effect.Service<ApiClient>()('ApiClient', {
-  effect: HttpApiClient.make(ExampleApiV1),
+  effect: HttpApiClient.make(BudgetBuilderApiV1),
   dependencies: [FetchHttpClient.layer],
 }) {}
 

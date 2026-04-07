@@ -2,7 +2,7 @@ import { Box, useTheme } from '@mui/material';
 import React from 'react';
 import { Outlet, Link, useLocation, useParams } from 'react-router';
 
-import type { EntitySlug } from '@opengov/bedrock';
+// In dev mode, entitySlug is a UUID; in production it would be EntitySlug
 import { NavBar, type IMenuOption, type INavBarOptions } from '@opengov/components-nav-bar';
 
 import './Layout.css';
@@ -20,24 +20,32 @@ const NavBarLink = React.forwardRef<
 NavBarLink.displayName = 'NavBarLink';
 
 export function Layout() {
-  const { entitySlug } = useParams<{ entitySlug: EntitySlug }>();
+  const { entitySlug } = useParams<{ entitySlug: string }>();
   const location = useLocation();
   const theme = useTheme();
 
-  const todosPath = `/${entitySlug}/todos`;
+  const basePath = `/budget-builder/${entitySlug}`;
+  const budgetsPath = `${basePath}/budgets`;
 
   const menuOptions: IMenuOption[] = [
     {
-      id: 'todos',
-      label: 'Todos',
-      url: todosPath,
+      id: 'dashboard',
+      label: 'Dashboard',
+      url: basePath,
       linkComponent: NavBarLink,
-      isActive: location.pathname.startsWith(todosPath),
+      isActive: location.pathname === basePath || location.pathname === `${basePath}/`,
+    },
+    {
+      id: 'budgets',
+      label: 'Budgets',
+      url: budgetsPath,
+      linkComponent: NavBarLink,
+      isActive: location.pathname.startsWith(budgetsPath),
     },
   ];
 
   const navBarOptions: INavBarOptions = {
-    appName: 'template-monorepo',
+    appName: 'Budget Builder 2.0',
     menuOptions,
   };
 
